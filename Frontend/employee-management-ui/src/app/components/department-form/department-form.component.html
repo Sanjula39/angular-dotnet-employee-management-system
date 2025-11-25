@@ -1,0 +1,40 @@
+<h2 mat-dialog-title>{{ isEditMode ? 'Edit Department' : 'Add New Department' }}</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="departmentForm">
+    <mat-form-field class="full-width">
+      <mat-label>Department Name</mat-label>
+      <input matInput formControlName="departmentName">
+      <mat-error *ngIf="departmentForm.get('departmentName')?.hasError('required')">
+        Department name is required
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field class="full-width">
+      <mat-label>Description</mat-label>
+      <textarea matInput formControlName="description" rows="3"></textarea>
+    </mat-form-field>
+
+    <mat-form-field class="full-width">
+      <mat-label>Manager</mat-label>
+      <mat-select formControlName="managerId">
+        <mat-option [value]="null">None</mat-option>
+        <mat-option *ngFor="let emp of employees" [value]="emp.employeeId">
+          {{ emp.firstName }} {{ emp.lastName }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <div *ngIf="isEditMode">
+      <mat-checkbox formControlName="isActive">Active</mat-checkbox>
+    </div>
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="onCancel()" [disabled]="loading">Cancel</button>
+  <button mat-raised-button color="primary" (click)="onSubmit()" [disabled]="loading || departmentForm.invalid">
+    <mat-spinner *ngIf="loading" diameter="20"></mat-spinner>
+    <span *ngIf="!loading">{{ isEditMode ? 'Update' : 'Create' }}</span>
+  </button>
+</mat-dialog-actions>

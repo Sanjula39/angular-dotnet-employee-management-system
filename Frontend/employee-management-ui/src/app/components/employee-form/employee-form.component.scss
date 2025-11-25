@@ -1,0 +1,29 @@
+mat-dialog-content {
+  min-width: 500px;
+  padding: 20px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin-bottom: 10px;
+  
+  &:has(.checkbox-field) {
+    align-items: center;
+  }
+}
+
+.checkbox-field {
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+
+mat-dialog-actions {
+  padding: 15px 20px;
+  
+  button {
+    margin-left: 10px;
+  }
+}
